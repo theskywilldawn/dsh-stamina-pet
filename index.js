@@ -1076,6 +1076,10 @@ const dictationQueue = [];
   const route = {
       kind: 'prefix',
       path: ROUTE,
+      // DSH 0.3.0 起 WebServer 路由默认 auth: 'required'。桌面层的 Electron 窗口没有 App 的
+      // 登录 cookie，拉 /stamina-pet/desktop/live2d-bundle.js 会吃 401。handler 开头本来就有
+      // denyNonLoopback()，这里显式放开为匿名，回到 0.2.x 时的行为。
+      auth: 'anonymous',
       handler: async (req, res) => {
         try {
           if (denyNonLoopback(req, res)) return;
