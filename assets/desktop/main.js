@@ -146,9 +146,9 @@ function createWindow() {
   win.setIgnoreMouseEvents(true);
   ignoring = true;
 
-  win.loadFile(path.join(__dirname, 'index.html'), {
-    query: { port: String(HOST_PORT), route: HOST_ROUTE },
-  }).catch((err) => {
+  // DSH 0.3.0 起 WebServer 对 Origin: null 的跨源请求回 403（file:// 页面就是 null）。
+  // 从宿主自己的 http 源加载页面，跟 API 同源（对应 route 上的 auth: 'anonymous'）。
+  win.loadURL('http://127.0.0.1:' + HOST_PORT + HOST_ROUTE + '/desktop/index.html?port=' + HOST_PORT + '&route=' + encodeURIComponent(HOST_ROUTE)).catch((err) => {
     console.error('[cc-desktop] 页面加载失败:', err && err.message ? err.message : err);
   });
 
